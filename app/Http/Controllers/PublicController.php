@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Berita;
 use App\Models\Pengaturan;
 use App\Models\PermohonanSurat;
+use App\Models\TtdDigital;
 use Illuminate\Http\Request;
 
 class PublicController extends Controller
@@ -107,9 +108,13 @@ class PublicController extends Controller
                 ->first();
         }
 
-        $namaLurah  = Pengaturan::getValue('nama_lurah', 'Jupran, SE, MM');
-        $jabatLurah = Pengaturan::getValue('jabat_lurah', 'Kepala Kelurahan Teritih');
+        // Ambil TTD digital yang aktif sebagai sumber utama penandatangan
+        $ttdAktif   = TtdDigital::where('is_aktif', true)->first();
 
-        return view('verifikasi-surat', compact('permohonan', 'nomor', 'namaLurah', 'jabatLurah'));
+        // Gunakan nama & jabatan dari TTD aktif jika ada, fallback ke pengaturan
+        $namaLurah  = $ttdAktif?->nama  ?? Pengaturan::getValue('nama_lurah', 'Jupran, SE, MM');
+        $jabatLurah = $ttdAktif?->jabatan ?? Pengaturan::getValue('jabat_lurah', 'Kepala Kelurahan Teritih');
+
+        return view('verifikasi-surat', compact('permohonan', 'nomor', 'namaLurah', 'jabatLurah', 'ttdAktif'));
     }
 }

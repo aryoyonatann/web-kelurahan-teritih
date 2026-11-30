@@ -101,7 +101,16 @@
             </div>
             <div class="info-row">
                 <span class="info-label">Penandatangan</span>
-                <span class="info-value">{{ $namaLurah ?? 'Kepala Kelurahan Teritih' }}</span>
+                <span class="info-value">
+                    {{ $namaLurah ?? 'Kepala Kelurahan Teritih' }}
+                    @if($jabatLurah)
+                        <br><small style="font-weight:500;color:#64748b;font-size:12px">{{ $jabatLurah }}</small>
+                    @endif
+                    @if(!empty($ttdAktif?->ttd_url))
+                        <br><img src="{{ $ttdAktif->ttd_url }}" alt="Tanda Tangan Digital"
+                            style="margin-top:8px;max-height:60px;max-width:160px;object-fit:contain;opacity:.85;border:1px solid #e2e8f0;border-radius:6px;padding:4px;background:#fff">
+                    @endif
+                </span>
             </div>
             <div class="info-row">
                 <span class="info-label">Status</span>
