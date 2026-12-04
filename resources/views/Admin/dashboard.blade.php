@@ -117,6 +117,19 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:v
 }
 .action-icon-btn.edit:hover { background:var(--blue-lt); color:var(--blue); border-color:#93c5fd; }
 
+.btn-detail-act {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:6px 14px; border-radius:7px; font-size:12px; font-weight:600;
+    background:var(--blue-lt); color:var(--blue);
+    border:1px solid #bfdbfe; text-decoration:none; transition:all .18s;
+    white-space:nowrap;
+}
+.btn-detail-act:hover {
+    background:var(--blue); color:white; border-color:var(--blue-dk);
+    transform:translateY(-1px); box-shadow:0 2px 6px rgba(28,100,242,.2);
+}
+.btn-detail-act i { font-size:13px; }
+
 .card-more-link {
     display:block; text-align:center; padding:10px;
     font-size:12px; font-weight:600; color:var(--blue);
@@ -521,8 +534,8 @@ body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:v
                                 </td>
                                 <td>
                                     <a href="{{ route('permohonan.show', $p->id_permohonan) }}"
-                                       class="action-icon-btn edit" title="Lihat detail">
-                                        <i class="bi bi-eye"></i>
+                                       class="btn-detail-act" title="Lihat detail">
+                                        <i class="bi bi-eye"></i> Detail
                                     </a>
                                 </td>
                             </tr>
@@ -978,10 +991,11 @@ function escHtml(s) {
                 + '<div class="user-av ' + color + '">' + escHtml(init) + '</div>'
                 + '<div><span style="font-weight:600">' + escHtml(p.nama) + '</span></div>'
                 + '</div></td>'
+                + '<td><span class="user-nik">' + escHtml(p.nik || '-') + '</span></td>'
                 + '<td>' + escHtml(p.jenis_surat) + '</td>'
-                + '<td>' + escHtml(p.tanggal) + '</td>'
                 + '<td>' + badge + '</td>'
-                + '<td><a href="' + escHtml(p.url) + '" class="btn-sm-act" style="font-size:11px;padding:4px 10px">Detail</a></td>'
+                + '<td style="font-size:12px;color:var(--muted);white-space:nowrap">' + escHtml(p.tanggal) + '</td>'
+                + '<td><a href="' + escHtml(p.url) + '" class="btn-detail-act"><i class="bi bi-eye"></i> Detail</a></td>'
                 + '</tr>';
         }).join('');
     }

@@ -66,8 +66,9 @@ class DashboardController extends Controller
             ->map(fn($p) => [
                 'id'           => $p->id_permohonan,
                 'nama'         => $p->nama_pemohon ?? $p->user->nama ?? '-',
+                'nik'          => $p->nik_pemohon ?? $p->user->nik ?? '-',
                 'jenis_surat'  => $p->jenisSurat->nama_surat ?? '-',
-                'tanggal'      => \Carbon\Carbon::parse($p->tanggal_pengajuan)->diffForHumans(),
+                'tanggal'      => \Carbon\Carbon::parse($p->tanggal_pengajuan)->format('d M Y'),
                 'status'       => optional($p->approval)->status ?? 'pending',
                 'url'          => route('permohonan.show', $p->id_permohonan),
             ]);
